@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<h2 style="text-align:center;">Suppliers</h2>
+
+<div class="container">
+  <div class="action-bar">
+    <a class="btn btn-primary" href="/suppliers/new">➕ Create new</a>
+  </div>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th style="text-align:center;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% suppliers.forEach(s => { %>
+        <tr>
+          <td><%= s.name %></td>
+          <td><%= s.address %></td>
+          <td><%= s.phone %></td>
+          <td style="text-align:center;">
+            <a class="btn btn-edit" href="/suppliers/<%= s._id %>/edit">Edit</a>
+            <form method="post" action="/suppliers/<%= s._id %>?_method=DELETE" style="display:inline;">
+              <button class="btn btn-delete" type="submit" onclick="return confirm('Delete this supplier?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

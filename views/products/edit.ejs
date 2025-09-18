@@ -1,0 +1,21 @@
+<h2>Edit Product</h2>
+<form method="post" action="/products/<%= product._id %>?_method=PUT">
+  <label>Name:</label>
+  <input type="text" name="name" value="<%= product.name %>" required><br><br>
+
+  <label>Price:</label>
+  <input type="number" name="price" step="0.01" value="<%= product.price %>" required><br><br>
+
+  <label>Quantity:</label>
+  <input type="number" name="quantity" value="<%= product.quantity %>" required><br><br>
+
+  <label>Supplier:</label>
+  <select name="supplierId" required>
+    <% suppliers.forEach(s => { %>
+      <option value="<%= s._id %>" <%= product.supplierId.toString() === s._id.toString() ? 'selected' : '' %>><%= s.name %></option>
+    <% }) %>
+  </select><br><br>
+
+  <button type="submit">Save</button>
+  <a href="/products">Back</a>
+</form>

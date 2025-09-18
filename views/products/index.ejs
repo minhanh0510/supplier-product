@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <h2 style="text-align:center;">Products</h2>
+
+  <div class="action-bar">
+    <a class="btn btn-primary" href="/products/new">➕ Add New Product</a>
+  </div>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Supplier</th>
+        <th style="text-align:center;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (products.length === 0) { %>
+        <tr>
+          <td colspan="5" style="text-align:center;">No products found.</td>
+        </tr>
+      <% } %>
+      <% products.forEach(product => { %>
+        <tr>
+          <td><%= product.name %></td>
+          <td><%= product.price %></td>
+          <td><%= product.quantity %></td>
+          <td><%= product.supplierId ? product.supplierId.name : "N/A" %></td>
+          <td style="text-align:center;">
+            <a class="btn btn-edit" href="/products/<%= product._id %>/edit">Edit</a>
+            <form method="post" action="/products/<%= product._id %>?_method=DELETE" style="display:inline;">
+              <button class="btn btn-delete" type="submit" onclick="return confirm('Delete this product?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>
