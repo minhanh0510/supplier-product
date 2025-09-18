@@ -14,8 +14,19 @@ const Supplier = require('../models/Supplier');
 // Hiển thị danh sách sản phẩm
 exports.index = async (req, res) => {
   try {
-    const products = await Product.find().populate('supplierId');
-    res.render('products/index', { products });
+  const products = await Product.find().populate('supplierId');
+  for (const p of products) {
+    if (p.supplierId && typeof p.supplierId === 'object' && p.supplierId.name) {
+      p.supplier = p.supplierId;
+    } else if (p.supplierId) {
+      // Nếu populate không ra object, truy vấn lại supplier
+      const found = await Supplier.findById(p.supplierId);
+      p.supplier = found || null;
+    } else {
+      p.supplier = null;
+    }
+  }
+  res.render('products/index', { products });
   } catch (err) {
     res.status(500).send('Error loading products: ' + err.message);
   }
@@ -70,4 +81,10 @@ exports.delete = async (req, res) => {
   } catch (err) {
     res.status(400).send('Error deleting product: ' + err.message);
   }
+};
+
+exports.search = async (req, res) => {
+  const q = req.query.q || '';
+  const products = await Product.find({ name: { $regex: q, $options: 'i' } }).populate('supplierId');
+  res.render('index', { products });
 };

@@ -1,44 +1,39 @@
-<%- include('../partials/header') %>
 
-<div class="container">
-  <h2 style="text-align:center;">Products</h2>
 
-  <div class="action-bar">
-    <a class="btn btn-primary" href="/products/new">➕ Add New Product</a>
-  </div>
+<h2>Danh sách sản phẩm</h2>
 
-  <table class="styled-table">
-    <thead>
+<a href="/products/new" class="btn btn-create">+ Thêm sản phẩm</a>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Tên</th>
+      <th>Giá</th>
+      <th>Số lượng</th>
+      <th>Nhà cung cấp</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (products.length === 0) { %>
       <tr>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Supplier</th>
-        <th style="text-align:center;">Actions</th>
+        <td colspan="5" style="text-align:center;">Chưa có sản phẩm nào</td>
       </tr>
-    </thead>
-    <tbody>
-      <% if (products.length === 0) { %>
-        <tr>
-          <td colspan="5" style="text-align:center;">No products found.</td>
-        </tr>
-      <% } %>
+    <% } else { %>
       <% products.forEach(product => { %>
         <tr>
           <td><%= product.name %></td>
           <td><%= product.price %></td>
           <td><%= product.quantity %></td>
-          <td><%= product.supplierId ? product.supplierId.name : "N/A" %></td>
-          <td style="text-align:center;">
-            <a class="btn btn-edit" href="/products/<%= product._id %>/edit">Edit</a>
-            <form method="post" action="/products/<%= product._id %>?_method=DELETE" style="display:inline;">
-              <button class="btn btn-delete" type="submit" onclick="return confirm('Delete this product?')">Delete</button>
+          <td><%= (product.supplier && product.supplier.name) ? product.supplier.name : (product.supplierId && product.supplierId.name ? product.supplierId.name : "N/A") %></td>
+          <td>
+            <a href="/products/<%= product._id %>/edit" class="btn btn-edit">Sửa</a>
+            <form action="/products/<%= product._id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-delete">Xóa</button>
             </form>
           </td>
         </tr>
       <% }) %>
-    </tbody>
-  </table>
-</div>
-
-<%- include('../partials/footer') %>
+    <% } %>
+  </tbody>
+</table>

@@ -1,37 +1,35 @@
-<%- include('../partials/header') %>
+<h2>Danh sách nhà cung cấp</h2>
 
-<h2 style="text-align:center;">Suppliers</h2>
+<a href="/suppliers/new" class="btn btn-create">+ Thêm nhà cung cấp</a>
 
-<div class="container">
-  <div class="action-bar">
-    <a class="btn btn-primary" href="/suppliers/new">➕ Create new</a>
-  </div>
-
-  <table class="styled-table">
-    <thead>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Tên</th>
+      <th>Địa chỉ</th>
+      <th>Số điện thoại</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (suppliers.length === 0) { %>
       <tr>
-        <th>Name</th>
-        <th>Address</th>
-        <th>Phone</th>
-        <th style="text-align:center;">Actions</th>
+        <td colspan="4" style="text-align:center;">Chưa có nhà cung cấp nào</td>
       </tr>
-    </thead>
-    <tbody>
-      <% suppliers.forEach(s => { %>
+    <% } else { %>
+      <% suppliers.forEach(supplier => { %>
         <tr>
-          <td><%= s.name %></td>
-          <td><%= s.address %></td>
-          <td><%= s.phone %></td>
-          <td style="text-align:center;">
-            <a class="btn btn-edit" href="/suppliers/<%= s._id %>/edit">Edit</a>
-            <form method="post" action="/suppliers/<%= s._id %>?_method=DELETE" style="display:inline;">
-              <button class="btn btn-delete" type="submit" onclick="return confirm('Delete this supplier?')">Delete</button>
+          <td><%= supplier.name %></td>
+          <td><%= supplier.address %></td>
+          <td><%= supplier.phone %></td>
+          <td>
+            <a href="/suppliers/<%= supplier._id %>/edit" class="btn btn-edit">Sửa</a>
+            <form action="/suppliers/<%= supplier._id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-delete">Xóa</button>
             </form>
           </td>
         </tr>
       <% }) %>
-    </tbody>
-  </table>
-</div>
-
-<%- include('../partials/footer') %>
+    <% } %>
+  </tbody>
+</table>

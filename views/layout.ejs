@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+<title><%= typeof title !== 'undefined' ? title : "Quản lý sản phẩm" %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Hệ thống quản lý sản phẩm</h1>
+    <nav>
+      <a href="/">Trang chủ</a>
+      <a href="/suppliers">Nhà cung cấp</a>
+      <a href="/products">Sản phẩm</a>
+      <% if (userId) { %>
+        <a href="/auth/logout">Thoát</a>
+      <% } else { %>
+        <a href="/auth/login">Đăng nhập</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <footer>
+    <p>© 2025 Quản lý sản phẩm</p>
+  </footer>
+</body>
+</html>

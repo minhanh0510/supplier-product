@@ -1,105 +1,251 @@
-/* ===== RESET + FONT ===== */
+/* ===== Global Style ===== */
 body {
-  font-family: Arial, sans-serif;
-  background: #f6f7fb;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
   margin: 0;
   padding: 0;
+  color: #333;
 }
 
-/* ===== CONTAINER CHUNG ===== */
-.container {
-  width: 80%;
-  margin: 30px auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-}
-
-/* ===== TIÊU ĐỀ ===== */
-h2 {
+/* ===== Header ===== */
+header {
+  background: linear-gradient(90deg, #43a047, #66bb6a);
+  color: white;
+  padding: 25px 20px;
   text-align: center;
-  margin-bottom: 25px;
   font-size: 24px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  letter-spacing: 1px;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
 }
 
-/* ===== BẢNG DANH SÁCH ===== */
-.styled-table {
+/* ===== Navigation ===== */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding: 5px 0;
+  transition: 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: #ffeb3b;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.logout-btn {
+  color: #ffebee;
+}
+
+/* ===== Main ===== */
+main {
+  padding: 40px 20px;
+  text-align: center;
+  min-height: 70vh;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ===== Form Container ===== */
+.form-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  width: 360px;
+  margin: 40px auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+.form-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #388e3c;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Tables ===== */
+.table, .table-full {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
-  margin-top: 15px;
+  margin-top: 25px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-.styled-table th, .styled-table td {
-  border: 1px solid #ddd;
-  padding: 12px;
-}
-
-.styled-table th {
-  background-color: #4CAF50;
-  color: white;
+.table th, .table td,
+.table-full th, .table-full td {
+  border: 1px solid #f0f0f0;
+  padding: 14px 16px;
   text-align: left;
 }
 
-.styled-table tr:nth-child(even) {
-  background-color: #f9f9f9;
+.table th, .table-full th {
+  background: linear-gradient(90deg, #4caf50, #66bb6a);
+  color: white;
+  font-weight: 600;
 }
 
-.styled-table tr:hover {
-  background-color: #f1f1f1;
+.table-full tr:nth-child(even) {
+  background-color: #fafafa;
 }
 
-/* ===== FORM ===== */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.table-full tr:hover {
+  background-color: #f1f8e9;
+  transition: 0.3s;
 }
 
-label {
-  font-weight: bold;
-}
-
-input, select {
-  padding: 8px 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
-  width: 100%;
-}
-
-/* ===== BUTTON ===== */
+/* ===== Buttons ===== */
 .btn {
-  display: inline-block;
-  padding: 8px 15px;
-  border-radius: 6px;
+  padding: 10px 18px;
   text-decoration: none;
+  border-radius: 8px;
   font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-create {
+  background: #2ecc71;
+  color: #fff;
+}
+
+.btn-edit {
+  background: #3498db;
+  color: #fff;
+}
+
+.btn-delete {
+  background: #e74c3c;
+  color: #fff;
   border: none;
   cursor: pointer;
 }
 
-.btn-primary {
-  background-color: #4CAF50;
-  color: white;
-}
-
-.btn-secondary {
-  background-color: #ccc;
-  color: black;
-}
-
-.btn-edit {
-  background-color: #2196F3;
-  color: white;
-}
-
-.btn-delete {
-  background-color: #f44336;
-  color: white;
-}
-
 .btn:hover {
-  opacity: 0.9;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  opacity: 0.95;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* ===== Form Login Styling ===== */
+.form-container {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  width: 360px;
+  margin: 60px auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+/* Label và Input */
+.form-container label {
+  display: block;
+  text-align: left;
+  font-weight: 500;
+  margin: 10px 0 5px;
+  color: #333;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+  margin-bottom: 12px;
+}
+
+.form-container input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+}
+
+/* Nút đăng nhập */
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.form-container button:hover {
+  background: #388e3c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Link dưới form */
+.form-container p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+.form-container a {
+  color: #4caf50;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.form-container a:hover {
+  text-decoration: underline;
 }

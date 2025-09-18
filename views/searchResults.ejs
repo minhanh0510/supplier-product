@@ -1,0 +1,35 @@
+<h2>Kết quả tìm kiếm sản phẩm</h2>
+<a href="/products" class="btn">Quay lại danh sách</a>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Tên</th>
+      <th>Giá</th>
+      <th>Số lượng</th>
+      <th>Nhà cung cấp</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (products.length === 0) { %>
+      <tr>
+        <td colspan="5" style="text-align:center;">Không tìm thấy sản phẩm nào</td>
+      </tr>
+    <% } else { %>
+      <% products.forEach(product => { %>
+        <tr>
+          <td><%= product.name %></td>
+          <td><%= product.price %></td>
+          <td><%= product.quantity %></td>
+          <td><%= product.supplier ? product.supplier.name : (product.supplierId && product.supplierId.name ? product.supplierId.name : 'N/A') %></td>
+          <td>
+            <a href="/products/<%= product._id %>/edit" class="btn btn-edit">Sửa</a>
+            <form action="/products/<%= product._id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-delete">Xóa</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } %>
+  </tbody>
+</table>

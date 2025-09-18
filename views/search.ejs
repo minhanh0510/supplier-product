@@ -1,0 +1,26 @@
+<h2>Kết quả tìm kiếm</h2>
+
+<% if (products.length === 0) { %>
+  <p>Không tìm thấy sản phẩm nào.</p>
+<% } else { %>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Nhà cung cấp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr>
+          <td><%= p.name %></td>
+          <td><%= p.price %></td>
+          <td><%= p.quantity %></td>
+          <td><%= p.supplier ? p.supplier.name : 'N/A' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
